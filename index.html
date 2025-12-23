@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume & Bio-Data Website</title>
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+/* ---------- CSS ---------- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+section {
+    display: none;
+    padding: 20px;
+    background: white;
+    margin: 20px;
+    border-radius: 5px;
+}
+
+h2 {
+    color: #333;
+}
+
+table {
+    border-collapse: collapse;
+    width: 60%;
+}
+
+table, th, td {
+    border: 1px solid black;
+    padding: 8px;
+}
+
+button {
+    padding: 8px 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Personal Website</h1>
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('resume')">Resume</a>
+        <a onclick="showSection('biodata')">Bio-Data</a>
+        <a onclick="showSection('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+    <h2>Welcome</h2>
+    <p>This website contains my resume and bio-data using HTML, CSS, JavaScript and jQuery.</p>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+    <h2>Resume</h2>
+
+    <h3>Personal Details</h3>
+    <p>Name: Pavitra</p>
+    <p>Email: pavitrasrs777@gmail.com</p>
+    <p>Phone: 9740077218</p>
+
+    <h3>Education</h3>
+    <ul>
+        <li>B.E (CSE) – VTU</li>
+        <li>Sahyadri pu college</li>
+        <li>vignyana Jyoti school</li>
+    </ul>
+
+    <h3>Skills</h3>
+    <ul>
+        <li>HTML, CSS, JavaScript</li>
+        <li>C, C++, Python</li>
+    </ul>
+</section>
+
+<!-- BIO-DATA -->
+<section id="biodata">
+    <h2>Bio-Data</h2>
+
+    <table>
+        <tr><th>Name</th><td>Pavitra</td></tr>
+        <tr><th>Date of Birth</th><td>13/07/2005</td></tr>
+        <tr><th>Gender</th><td>Female</td></tr>
+        <tr><th>Nationality</th><td>Indian</td></tr>
+        <tr><th>Languages</th><td>English, Kannada, Hindi</td></tr>
+        <tr><th>Address</th><td>Karnataka, India</td></tr>
+    </table>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Me</h2>
+
+    <form onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="Enter Name"><br><br>
+        <input type="email" id="email" placeholder="Enter Email"><br><br>
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<script>
+/* ---------- JavaScript ---------- */
+function showSection(sectionId) {
+    var sections = document.querySelectorAll("section");
+    sections.forEach(sec => sec.style.display = "none");
+    document.getElementById(sectionId).style.display = "block";
+}
+
+function validateForm() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+
+    if (name === "" || email === "") {
+        alert("All fields are mandatory");
+        return false;
+    }
+    alert("Form submitted successfully");
+    return true;
+}
+
+/* ---------- jQuery ---------- */
+$(document).ready(function(){
+    $("h2").click(function(){
+        $(this).css("color","blue");
+    });
+
+    // show home by default
+    $("#home").show();
+});
+</script>
+
+</body>
+</html>
